@@ -1,3 +1,5 @@
+import { get } from "./plugins.js";
+
 export function applyConfig(config) {
   document.documentElement.dataset.init = config.init ?? "";
 
@@ -13,7 +15,7 @@ export function applyConfig(config) {
   if (description && text) description.textContent = text;
 }
 
-export function render(nodes) {
+export async function render(nodes) {
   const escapeHTML = (value) =>
     String(value).replace(/[&<>"']/g, (char) => {
       const entities = {
@@ -27,22 +29,50 @@ export function render(nodes) {
       return entities[char];
     });
 
-  const dialogues = nodes.filter(
-    (node) => node.type === "dialogue" || node.type === "dialogueGroup",
-  );
+  const steps = [];
+  let actions = [];
 
-  const html = dialogues
-    .map((node, index) => {
+  for (const node of nodes) {
+    if (node.type === "plugin") {
+      actions.push({ name: node.name, args: node.args });
+      continue;
+    }
+
+    if (node.type !== "dialogue" && node.type !== "dialogueGroup") continue;
+
+    steps.push({ node, actions });
+    actions = [];
+  }
+
+  for (const step of steps) {
+    for (const action of step.actions) {
+      const plugin = get(action.name);
+      if (!plugin) {
+        console.warn(`Unknown plugin: ${action.name}`);
+        continue;
+      }
+
+      await plugin.load?.(action);
+    }
+  }
+
+  const html = steps
+    .map(({ node, actions }, index) => {
       const id = escapeHTML(node.id || `d-${index}`);
       const speaker = `<div class="dialogue__speaker">${escapeHTML(node.speaker)}</div>`;
+      const attribute = actions.length
+        ? ` data-plugin-actions="${escapeHTML(JSON.stringify(actions))}"`
+        : "";
+
+      const messageHTML = (content, isFirst) =>
+        `<div class="dialogue__message"${isFirst ? attribute : ""}>${escapeHTML(content)}</div>`;
 
       const messages =
         node.type === "dialogue"
-          ? `<div class="dialogue__message">${escapeHTML(node.message)}</div>`
+          ? messageHTML(node.message, true)
           : node.message.children
-              .map(
-                (child) =>
-                  `<div class="dialogue__message">${escapeHTML(child.content)}</div>`,
+              .map((child, childIndex) =>
+                messageHTML(child.content, childIndex === 0),
               )
               .join("");
 

@@ -1,0 +1,127 @@
+body {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: 1rem;
+    background: #141414;
+    color: #eee;
+}
+
+.editor {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.editor__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.editor__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.editor__body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 240px;
+    gap: 1rem;
+}
+
+.editor__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #1d1d1d;
+    border: 1px solid #333;
+}
+
+.editor__panel h2 {
+    font-size: 1.1rem;
+}
+
+.editor__row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.editor__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+}
+
+.editor__list li {
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #444;
+    cursor: pointer;
+}
+
+.editor__list li.selected {
+    background: #eee;
+    color: #111;
+}
+
+.editor__stage-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: #000;
+}
+
+#stage {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+    padding: 0.35rem;
+    background: #111;
+    color: #eee;
+    border: 1px solid #444;
+}
+
+button,
+.editor__bar a {
+    font: inherit;
+    padding: 0.35rem 0.6rem;
+    background: #2a2a2a;
+    color: #eee;
+    border: 1px solid #555;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.editor__status {
+    font-size: 0.85rem;
+    color: #9c9;
+}
+
+.editor__handle {
+    position: absolute;
+    width: 2cqw;
+    height: 2cqw;
+    background: #fff;
+    border: 1px solid #000;
+    transform: translate(-50%, -50%);
+    cursor: nwse-resize;
+}

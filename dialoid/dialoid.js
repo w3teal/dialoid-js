@@ -42,4 +42,5 @@ applyConfig(config);
 
 const nodes = await loadScript(new URL(config.init, configUrl), new Set());
 
-render(nodes);
+await import("../plugins/index.js");
+await render(nodes);

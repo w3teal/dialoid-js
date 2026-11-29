@@ -2,6 +2,7 @@ const getSaveKey = () =>
   `dialoid:save:${document.documentElement.dataset.init || "default"}`;
 
 const speedKey = "dialoid:autoSpeed";
+const uiStateKey = "dialoid:uiState";
 
 const createAuto = ({
   autoButton,
@@ -70,6 +71,15 @@ const createAuto = ({
     if (active) step();
   };
 
+  const resume = () => {
+    if (timer !== null) {
+      clearTimeout(timer);
+    }
+
+    autoButton?.classList.add("active");
+    timer = setTimeout(step, delay());
+  };
+
   autoButton?.addEventListener("click", () => set(timer === null));
 
   speedButtons.forEach((speedButton) => {
@@ -80,7 +90,7 @@ const createAuto = ({
 
   selectSpeed(localStorage.getItem(speedKey));
 
-  return { set };
+  return { set, resume };
 };
 
 const dialoidUI = () => {
@@ -98,8 +108,55 @@ const dialoidUI = () => {
 
   let progress = null;
 
+  window.addEventListener("dialoid:reload", () => {
+    sessionStorage.setItem(
+      uiStateKey,
+      JSON.stringify({
+        page: screen.querySelector(".dialoid__page-visible")?.dataset.page,
+        scrollTop: wrapper?.scrollTop ?? 0,
+        auto: autoButton?.classList.contains("active") ?? false,
+      }),
+    );
+  });
+
   const messagesOf = (dialogueIndex) =>
     dialogues[dialogueIndex].querySelectorAll(".dialogue__message");
+
+  const canvasFrameId = (args) => {
+    const [file, keyframe] = args.split("#");
+    const name = file.trim().replace(/\.json$/, "");
+
+    return `canvas-${name}-${keyframe?.trim() ?? ""}`;
+  };
+
+  const applyCanvasFrame = (message) => {
+    const stage = document.querySelector(".dialoid__canvas");
+    const frames = stage?.querySelectorAll(".dialoid__canvas-frame");
+    if (!message?.dataset.pluginActions || !frames?.length) return;
+
+    let actions;
+    try {
+      actions = JSON.parse(message.dataset.pluginActions);
+    } catch {
+      return;
+    }
+
+    const action = [...actions].reverse().find((item) => item.name === "canvas");
+    if (!action?.args) return;
+
+    const id = canvasFrameId(action.args);
+    frames.forEach((frame) => {
+      frame.hidden = frame.dataset.keyframe !== id;
+    });
+  };
+
+  const dispatchReveal = ({ dialogueIndex, messageIndex }) => {
+    const message = messagesOf(dialogueIndex)[messageIndex];
+    if (!message) return;
+
+    applyCanvasFrame(message);
+    message.dispatchEvent(new CustomEvent("dialoid:reveal", { bubbles: true }));
+  };
 
   const findNext = () => {
     const startDialogue = progress ? progress.dialogueIndex : 0;
@@ -166,6 +223,7 @@ const dialoidUI = () => {
 
     progress = next;
     render();
+    dispatchReveal(next);
     saveState();
     return true;
   };
@@ -231,6 +289,22 @@ const dialoidUI = () => {
       ),
     };
     render();
+
+    for (
+      let dialogueIndex = 0;
+      dialogueIndex <= progress.dialogueIndex;
+      dialogueIndex++
+    ) {
+      const revealedMessages = messagesOf(dialogueIndex);
+      const lastIndex =
+        dialogueIndex === progress.dialogueIndex
+          ? progress.messageIndex
+          : revealedMessages.length - 1;
+
+      for (let messageIndex = 0; messageIndex <= lastIndex; messageIndex++) {
+        dispatchReveal({ dialogueIndex, messageIndex });
+      }
+    }
   };
 
   const startGame = (restore) => {
@@ -256,6 +330,31 @@ const dialoidUI = () => {
     return true;
   };
 
+  const restoreSession = () => {
+    const raw = sessionStorage.getItem(uiStateKey);
+    if (!raw) return;
+    sessionStorage.removeItem(uiStateKey);
+
+    let state;
+    try {
+      state = JSON.parse(raw);
+    } catch {
+      return;
+    }
+
+    if (state.page) selectPage(state.page);
+
+    if (state.page === "dialoid__game") {
+      restoreState();
+
+      requestAnimationFrame(() => {
+        if (wrapper) wrapper.scrollTop = state.scrollTop ?? 0;
+      });
+
+      if (state.auto) auto.resume();
+    }
+  };
+
   screen.addEventListener("click", (event) => {
     const target = event.target.closest("[data-page-select]");
     if (!target || !screen.contains(target)) return;
@@ -278,6 +377,8 @@ const dialoidUI = () => {
   if (menuContinueButton) {
     menuContinueButton.disabled = !localStorage.getItem(getSaveKey());
   }
+
+  restoreSession();
 
   return true;
 };

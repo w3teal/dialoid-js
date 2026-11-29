@@ -1,5 +1,7 @@
 # Risa tells how to use dialoid
 
+@canvas(risa#sleep)
+
 === risa-teach ===
 
 Risa => ::
@@ -11,6 +13,8 @@ Risa => ::
 	eh, it's not like I care about you!
 	~hmph!~
 ::
+
+@canvas(risa#aaa)
 
 Algebra => you think I really care with your last sentence?
 Risa => shut up! baka!

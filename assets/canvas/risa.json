@@ -1,0 +1,58 @@
+{
+  "images": {
+    "base": "img/base.png"
+  },
+  "keyframes": {
+    "sleep": [
+      {
+        "image": "base",
+        "x": 0.10144593399953625,
+        "y": 0.040723379763434396,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "text": "Good morning!",
+        "x": 0.057274565164348715,
+        "y": 0.08661814681261527,
+        "height": 0.06
+      }
+    ],
+    "wake": [
+      {
+        "image": "base",
+        "x": 0.05,
+        "y": 0.02,
+        "width": 0.9,
+        "height": 0.9
+      },
+      {
+        "text": "Good morning!",
+        "x": 0.1,
+        "y": 0.1,
+        "height": 0.06
+      }
+    ],
+    "aaa": [
+      {
+        "image": "base",
+        "x": 0,
+        "y": 0.15513659830420579,
+        "width": 1,
+        "height": 0.7587489966936307
+      },
+      {
+        "text": "New textaaaaa",
+        "x": 0,
+        "y": 0,
+        "height": 0.05
+      },
+      {
+        "text": "New text",
+        "x": 0.22271689497716896,
+        "y": 0.19502120568523762,
+        "height": 0.05
+      }
+    ]
+  }
+}

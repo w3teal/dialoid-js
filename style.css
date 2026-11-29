@@ -38,6 +38,7 @@ body {
 
 .dialoid__screen {
     display: flex;
+    container-type: inline-size;
     width: min(100vw, 177.7778vh);
     aspect-ratio: var(--view-ar);
     color: var(--txt);
@@ -55,56 +56,56 @@ body {
 }
 
 .dialoid__title {
-    font-size: 5vw;
+    font-size: 5cqw;
 }
 
 .dialoid__description {
-    font-size: 2vw;
+    font-size: 2cqw;
 }
 
 [data-page="dialoid__main-menu"] {
-    padding: 2vw;
+    padding: 2cqw;
     flex-direction: column;
 }
 
 .dialoid__main-menu__buttons {
     display: flex;
     flex-direction: column;
-    gap: 1vw;
-    padding-block-start: 4vw;
+    gap: 1cqw;
+    padding-block-start: 4cqw;
 }
 
 [data-page="dialoid__settings"] {
-    padding: 2vw;
+    padding: 2cqw;
     flex-direction: column;
 }
 
 .settings {
     display: flex;
     flex-direction: column;
-    gap: 2vw;
+    gap: 2cqw;
 }
 
 .settings__title {
-    font-size: 3vw;
+    font-size: 3cqw;
 }
 
 .settings__group {
-    border: 0.25vw solid var(--acc);
+    border: 0.25cqw solid var(--acc);
     margin: 0;
-    padding: 2vw;
+    padding: 2cqw;
 }
 
 .settings__label {
-    font-size: 2vw;
+    font-size: 2cqw;
     font-weight: 800;
-    padding: 0 0.5vw;
+    padding: 0 0.5cqw;
 }
 
 .settings__options {
     display: flex;
     flex-wrap: wrap;
-    gap: 1vw;
+    gap: 1cqw;
 }
 
 .settings__option.selected {
@@ -112,45 +113,73 @@ body {
     color: var(--txt-active);
 }
 
+.dialoid__canvas-wrapper {
+    flex: 0 0 auto;
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+}
+
 .dialoid__canvas {
+    width: auto;
+    height: 100%;
     aspect-ratio: var(--image-ar);
+    container-type: inline-size;
+    position: relative;
+}
+
+.dialoid__canvas-frame {
+    position: absolute;
+    inset: 0;
+}
+
+.dialoid__canvas-frame[hidden] {
+    display: none;
+}
+
+.dialoid__canvas-element {
+    position: absolute;
+}
+
+.dialoid__canvas-image {
+    object-fit: contain;
 }
 
 .dialoid__dialogues-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 4vw;
-    padding: 3vw;
+    gap: 4cqw;
+    padding: 3cqw;
     overflow: auto;
 }
 
 .dialoid__dialogues {
     display: flex;
     flex-direction: column;
-    gap: 4vw;
+    gap: 4cqw;
 }
 
 .dialogue {
     display: flex;
     flex-direction: column;
-    gap: 2vw;
+    gap: 2cqw;
 }
 
 .dialogue__message {
     font-weight: 800;
-    font-size: 2.75vw;
+    font-size: 2.75cqw;
 }
 
 .dialogue__speaker {
-    font-size: 2vw;
+    font-size: 2cqw;
     display: flex;
     align-items: center;
-    gap: 2vw;
+    gap: 2cqw;
 }
 
 .dialogue__speaker::after {
     content: "";
-    height: 0.15vw;
+    height: 0.15cqw;
     background: var(--txt);
     animation: speakerLine 1.5s forwards;
 }
@@ -186,7 +215,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1vw;
+    gap: 1cqw;
 }
 
 .auto__btn.active {
@@ -198,12 +227,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.25vw;
+    gap: 0.25cqw;
     background: transparent;
     color: var(--acc);
-    font-size: 2vw;
-    padding: 0.5vw;
-    border: 0.25vw solid var(--acc);
+    font-size: 2cqw;
+    padding: 0.5cqw;
+    border: 0.25cqw solid var(--acc);
     transition: transform 0.1s;
     cursor: pointer;
 }
@@ -224,8 +253,8 @@ body {
 }
 
 .btn svg {
-    width: 2vw !important;
-    height: 2vw !important;
+    width: 2cqw !important;
+    height: 2cqw !important;
 }
 
 @keyframes popInTopLeft {

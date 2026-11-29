@@ -60,6 +60,17 @@ export const parser = (text) => {
       continue;
     }
 
+    const plugin = line.match(/^@([\w-]+)\((.*)\)$/s);
+    if (plugin) {
+      nodes.push({
+        type: "plugin",
+        name: plugin[1],
+        args: unescapeText(plugin[2]),
+      });
+      index++;
+      continue;
+    }
+
     const dialogue = line.includes("=>") ? parseDialogueLine(line) : null;
 
     if (dialogue && dialogue.message === "::") {

@@ -77,14 +77,14 @@ Basic
 
 Advanced
 
-- [ ] GUI server in local  
+- [x] GUI server in local  
   source: `dialoid/gui/`
-  - [ ] see live-changes of the game
+  - [x] see live-changes of the game
   - [ ] manage plugins, includes use the canvas plugin
-- [ ] built-in canvas plugin (WYSIWYG)  
+- [x] built-in canvas plugin (WYSIWYG)  
   source: `dialoid/canvas/`. projects files on `assets/canvas/{project.json}`, images are on `assets/canvas/img`
-  - [ ] create, save and load a project
-  - [ ] add images, text, positioning and scaling them
-  - [ ] create multiple keyframes in one project (like add little modifications in one project)
-- [ ] build into fully compiled app (without DOM)  
+  - [x] create, save and load a project
+  - [x] add images, text, positioning and scaling them
+  - [x] create multiple keyframes in one project (like add little modifications in one project)
+- [x] build into fully compiled app (without DOM)  
   source: `dialoid/build.js`. dist: `dist`

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dialoid GUI</title>
+        <style>
+            :root {
+                font-family: system-ui, sans-serif;
+                color-scheme: dark;
+            }
+
+            body {
+                margin: 0;
+                padding: 1rem;
+                background: #111;
+                color: #eee;
+            }
+
+            .gui {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            .gui__plugins {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            button,
+            .gui__button {
+                width: fit-content;
+                padding: 0.5rem 0.75rem;
+                font: inherit;
+                background: #222;
+                color: inherit;
+                border: 1px solid #555;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="gui">
+            <a class="gui__button" href="/index.html">View Game</a>
+            <a class="gui__button" href="/index.html?build=1">Build game</a>
+            <a class="gui__button" href="/dialoid/canvas/editor.html">
+                Canvas editor
+            </a>
+            <div class="gui__plugins">
+                <button type="button" disabled>Manage plugins</button>
+                <button type="button" disabled>Add plugin</button>
+            </div>
+        </main>
+    </body>
+</html>
