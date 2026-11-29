@@ -2,7 +2,7 @@ const STAGE_SIZE = { width: 1280, height: 1080 };
 export const stageRatio = STAGE_SIZE.height / STAGE_SIZE.width;
 
 export const canvasAssetURL = (path) =>
-  new URL(`../../assets/canvas/${path}`, import.meta.url);
+  new URL(`../../assets/canvas/${path}`, import.meta.url).pathname;
 
 const createElement = (item, project) => {
   const isText = item.text !== undefined;
@@ -33,7 +33,7 @@ const createElement = (item, project) => {
       return node;
     }
 
-    node.src = canvasAssetURL(path).href;
+    node.src = canvasAssetURL(path);
     node.alt = "";
   }
 

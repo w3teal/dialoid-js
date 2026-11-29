@@ -19,6 +19,10 @@ const cleanHTML = (html) =>
       "",
     )
     .replace(
+      /((?:src|href)=["'])(?:https?:\/\/[^\/"']+)?\/assets\//gi,
+      "$1assets/",
+    )
+    .replace(
       /<div[^>]*data-dialoid-build-ui[^>]*>[\s\S]*?<\/div>/gi,
       "",
     );
