@@ -1,0 +1,12 @@
+=== algebra ===
+
+Algebra => ok but why should using "\=\>" syntax and not others, like the usual (")?
+Risa => just like which one do you think catchier in eye?
+Algebra => ok. then what happens next? I want to know more about the backend stuffs.
+Risa => ::
+	ok. so .dloid files are parsed into a JSON data that readable by machine.
+	that data turned into a HTML page with desired template.
+	that's it!
+	it's not like I want you to know everything!
+::
+Algebra => I pretty much don't care about it actually.

@@ -1,0 +1,5 @@
+---
+name: Dialoid example
+desc: Little guide on how to use Dialoid
+init: init.dloid
+---

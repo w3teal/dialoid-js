@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dialoid example</title>
+        <link rel="stylesheet" href="style.css" />
+        <script type="module" src="./dialoid/dialoid.js"></script>
+        <script src="./ui.js" defer></script>
+    </head>
+    <body>
+        <div class="dialoid__screen">
+            <div
+                class="dialoid__page dialoid__page-visible"
+                data-page="dialoid__main-menu"
+            >
+                <div class="dialoid__main-menu__title">
+                    <h1 class="dialoid__title">Dialoid example</h1>
+                    <p class="dialoid__description"></p>
+                </div>
+                <div class="dialoid__main-menu__buttons">
+                    <button class="btn" data-page-select="dialoid__game">
+                        Play
+                    </button>
+                    <button
+                        class="btn"
+                        data-page-select="dialoid__game"
+                        data-continue
+                    >
+                        Continue
+                    </button>
+                    <button class="btn" data-page-select="dialoid__settings">
+                        Settings
+                    </button>
+                    <button
+                        class="btn"
+                        onclick="
+                            if (!document.fullscreenElement) {
+                                document.documentElement.requestFullscreen();
+                            } else {
+                                document.exitFullscreen();
+                            }
+                        "
+                    >
+                        Full screen
+                    </button>
+                </div>
+            </div>
+            <div class="dialoid__page" data-page="dialoid__settings">
+                <div class="settings">
+                    <h2 class="settings__title">Settings</h2>
+                    <fieldset class="settings__group">
+                        <legend class="settings__label">Auto speed</legend>
+                        <div class="settings__options">
+                            <button
+                                class="btn settings__option"
+                                data-speed="very-slow"
+                            >
+                                Very Slow
+                            </button>
+                            <button
+                                class="btn settings__option"
+                                data-speed="slow"
+                            >
+                                Slow
+                            </button>
+                            <button
+                                class="btn settings__option"
+                                data-speed="medium"
+                            >
+                                Medium
+                            </button>
+                            <button
+                                class="btn settings__option"
+                                data-speed="fast"
+                            >
+                                Fast
+                            </button>
+                            <button
+                                class="btn settings__option"
+                                data-speed="very-fast"
+                            >
+                                Very Fast
+                            </button>
+                        </div>
+                    </fieldset>
+                    <button
+                        class="btn"
+                        data-page-select="dialoid__main-menu"
+                    >
+                        Back
+                    </button>
+                </div>
+            </div>
+            <div class="dialoid__page" data-page="dialoid__game">
+                <div class="dialoid__canvas">
+                    <img src="./assets/base.png" alt="" />
+                </div>
+                <div class="dialoid__dialogues-wrapper">
+                    <div class="dialoid__dialogues"></div>
+                    <div class="dialoid__controls">
+                        <button class="btn continue__btn">
+                            <span>Continue &gt;</span>
+                        </button>
+                        <button class="btn auto__btn">
+                            <span>Auto</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
